@@ -1,0 +1,595 @@
+$date
+	Sat Dec 20 14:14:07 2025
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module TopCore_tb $end
+$scope module dut $end
+$var wire 32 ! Instruction [31:0] $end
+$var wire 1 " clk $end
+$var wire 32 # debug_alu_result [31:0] $end
+$var wire 32 $ debug_pc [31:0] $end
+$var wire 5 % debug_rd_addr [4:0] $end
+$var wire 32 & debug_rd_data [31:0] $end
+$var wire 1 ' debug_reg_write $end
+$var wire 32 ( instr_addr [31:0] $end
+$var wire 32 ) mem_addr [31:0] $end
+$var wire 32 * mem_rdata [31:0] $end
+$var wire 1 + mem_re $end
+$var wire 32 , mem_wdata [31:0] $end
+$var wire 1 - mem_we $end
+$var wire 1 . rst $end
+$var wire 32 / instr_rdata [31:0] $end
+$var wire 1 0 Zero $end
+$var wire 32 1 WriteData [31:0] $end
+$var wire 1 2 RegWrite $end
+$var wire 2 3 PCSrc [1:0] $end
+$var wire 32 4 PC [31:0] $end
+$var wire 7 5 Opcode [6:0] $end
+$var wire 1 6 MemWrite $end
+$var wire 1 7 MemToReg $end
+$var wire 1 8 MemRead $end
+$var wire 1 9 JALRSrc $end
+$var wire 7 : Funct7 [6:0] $end
+$var wire 3 ; Funct3 [2:0] $end
+$var wire 1 < ALUSrc $end
+$var wire 32 = ALUResult [31:0] $end
+$var wire 4 > ALUControl [3:0] $end
+$scope module control_unit $end
+$var wire 1 0 Zero $end
+$var wire 7 ? Opcode [6:0] $end
+$var wire 7 @ Funct7 [6:0] $end
+$var wire 3 A Funct3 [2:0] $end
+$var parameter 4 B ALU_ADD $end
+$var parameter 4 C ALU_AND $end
+$var parameter 4 D ALU_OR $end
+$var parameter 4 E ALU_SLL $end
+$var parameter 4 F ALU_SLT $end
+$var parameter 4 G ALU_SLTU $end
+$var parameter 4 H ALU_SRA $end
+$var parameter 4 I ALU_SRL $end
+$var parameter 4 J ALU_SUB $end
+$var parameter 4 K ALU_XOR $end
+$var parameter 3 L F3_ADD_SUB $end
+$var parameter 3 M F3_AND $end
+$var parameter 3 N F3_BEQ $end
+$var parameter 3 O F3_BNE $end
+$var parameter 3 P F3_OR $end
+$var parameter 3 Q F3_SLL $end
+$var parameter 3 R F3_SLT $end
+$var parameter 3 S F3_SLTU $end
+$var parameter 3 T F3_SRL_SRA $end
+$var parameter 3 U F3_XOR $end
+$var parameter 7 V OP_AUIPC $end
+$var parameter 7 W OP_BRANCH $end
+$var parameter 7 X OP_I_TYPE $end
+$var parameter 7 Y OP_JAL $end
+$var parameter 7 Z OP_JALR $end
+$var parameter 7 [ OP_LOAD $end
+$var parameter 7 \ OP_LUI $end
+$var parameter 7 ] OP_R_TYPE $end
+$var parameter 7 ^ OP_STORE $end
+$var reg 4 _ ALUControl [3:0] $end
+$var reg 1 < ALUSrc $end
+$var reg 1 ` Branch $end
+$var reg 1 9 JALRSrc $end
+$var reg 1 a Jump $end
+$var reg 1 8 MemRead $end
+$var reg 1 7 MemToReg $end
+$var reg 1 6 MemWrite $end
+$var reg 2 b PCSrc [1:0] $end
+$var reg 1 2 RegWrite $end
+$upscope $end
+$scope module datapath $end
+$var wire 4 c ALUControl [3:0] $end
+$var wire 1 < ALUSrc $end
+$var wire 32 d Instruction [31:0] $end
+$var wire 1 9 JALRSrc $end
+$var wire 1 7 MemToReg $end
+$var wire 32 e PC [31:0] $end
+$var wire 2 f PCSrc [1:0] $end
+$var wire 32 g ReadData [31:0] $end
+$var wire 1 2 RegWrite $end
+$var wire 32 h WriteData [31:0] $end
+$var wire 1 " clk $end
+$var wire 1 . rst $end
+$var wire 32 i rs2_data [31:0] $end
+$var wire 5 j rs2_addr [4:0] $end
+$var wire 32 k rs1_data [31:0] $end
+$var wire 5 l rs1_addr [4:0] $end
+$var wire 32 m rd_data [31:0] $end
+$var wire 5 n rd_addr [4:0] $end
+$var wire 32 o imm [31:0] $end
+$var wire 32 p alu_operand_b [31:0] $end
+$var wire 1 0 Zero $end
+$var wire 32 q PC_plus_4 [31:0] $end
+$var wire 32 r PC_next [31:0] $end
+$var wire 32 s PC_jump [31:0] $end
+$var wire 32 t PC_branch [31:0] $end
+$var wire 7 u Opcode [6:0] $end
+$var wire 7 v Funct7 [6:0] $end
+$var wire 3 w Funct3 [2:0] $end
+$var wire 32 x ALUResult [31:0] $end
+$var reg 32 y PC_reg [31:0] $end
+$scope module alu $end
+$var wire 4 z ALUControl [3:0] $end
+$var wire 32 { B [31:0] $end
+$var wire 1 0 Zero $end
+$var wire 32 | A [31:0] $end
+$var parameter 4 } ALU_ADD $end
+$var parameter 4 ~ ALU_AND $end
+$var parameter 4 !" ALU_OR $end
+$var parameter 4 "" ALU_SLL $end
+$var parameter 4 #" ALU_SLT $end
+$var parameter 4 $" ALU_SLTU $end
+$var parameter 4 %" ALU_SRA $end
+$var parameter 4 &" ALU_SRL $end
+$var parameter 4 '" ALU_SUB $end
+$var parameter 4 (" ALU_XOR $end
+$var reg 32 )" Result [31:0] $end
+$upscope $end
+$scope module imm_gen $end
+$var wire 32 *" Instruction [31:0] $end
+$var wire 7 +" opcode [6:0] $end
+$var parameter 7 ," OP_AUIPC $end
+$var parameter 7 -" OP_BRANCH $end
+$var parameter 7 ." OP_I_TYPE $end
+$var parameter 7 /" OP_JAL $end
+$var parameter 7 0" OP_JALR $end
+$var parameter 7 1" OP_LOAD $end
+$var parameter 7 2" OP_LUI $end
+$var parameter 7 3" OP_STORE $end
+$var reg 32 4" ImmOut [31:0] $end
+$upscope $end
+$scope module reg_file $end
+$var wire 1 2 RegWrite $end
+$var wire 1 " clk $end
+$var wire 5 5" rd_addr [4:0] $end
+$var wire 32 6" rd_data [31:0] $end
+$var wire 5 7" rs1_addr [4:0] $end
+$var wire 5 8" rs2_addr [4:0] $end
+$var wire 1 . rst $end
+$var wire 32 9" rs2_data [31:0] $end
+$var wire 32 :" rs1_data [31:0] $end
+$var integer 32 ;" i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100011 3"
+b110111 2"
+b11 1"
+b1100111 0"
+b1101111 /"
+b10011 ."
+b1100011 -"
+b10111 ,"
+b100 ("
+b1 '"
+b1000 &"
+b1001 %"
+b110 $"
+b101 #"
+b111 ""
+b11 !"
+b10 ~
+b0 }
+b100011 ^
+b110011 ]
+b110111 \
+b11 [
+b1100111 Z
+b1101111 Y
+b10011 X
+b1100011 W
+b10111 V
+b100 U
+b101 T
+b11 S
+b10 R
+b1 Q
+b110 P
+b1 O
+b0 N
+b111 M
+b0 L
+b100 K
+b1 J
+b1000 I
+b1001 H
+b110 G
+b101 F
+b111 E
+b11 D
+b10 C
+b0 B
+$end
+#55000
+$dumpvars
+b100000 ;"
+b111 :"
+b11 9"
+b1111 8"
+b1110 7"
+b100 6"
+b1110 5"
+b0 4"
+b110011 +"
+b1000000111101110000011100110011 *"
+b100 )"
+b111 |
+b11 {
+b1 z
+b1000 y
+b100 x
+b0 w
+b100000 v
+b110011 u
+b1000 t
+b111 s
+b1100 r
+b1100 q
+b11 p
+b0 o
+b1110 n
+b100 m
+b1110 l
+b111 k
+b1111 j
+b11 i
+b11 h
+b0 g
+b0 f
+b1000 e
+b1000000111101110000011100110011 d
+b1 c
+b0 b
+0a
+0`
+b1 _
+b0 A
+b100000 @
+b110011 ?
+b1 >
+b100 =
+0<
+b0 ;
+b100000 :
+09
+08
+07
+06
+b110011 5
+b1000 4
+b0 3
+12
+b11 1
+00
+b1000000111101110000011100110011 /
+0.
+0-
+b11 ,
+0+
+b0 *
+b100 )
+b1000 (
+1'
+b0 &
+b0 %
+b1000 $
+b100 #
+1"
+b1000000111101110000011100110011 !
+$end
+#60000
+0"
+#65000
+b100000 m
+b100000 6"
+b100000 p
+b100000 {
+b100000 #
+b100000 )
+b100000 =
+b100000 x
+b100000 )"
+b100 ,
+b100 1
+b100 h
+b100 i
+b100 9"
+1-
+16
+1<
+b0 >
+b0 _
+b0 c
+b0 z
+0'
+02
+b0 k
+b0 |
+b0 :"
+b10000 r
+b1 :
+b1 @
+b1 v
+b0 l
+b0 7"
+b1110 j
+b1110 8"
+b10 ;
+b10 A
+b10 w
+b0 n
+b0 5"
+b100011 5
+b100011 ?
+b100011 u
+b100000 s
+b100000 o
+b100000 4"
+b100011 +"
+b10000 q
+b101100 t
+b1100 $
+b10111000000010000000100011 !
+b10111000000010000000100011 d
+b10111000000010000000100011 *"
+b10111000000010000000100011 /
+b1100 (
+b1100 4
+b1100 e
+b1100 y
+1"
+#70000
+0"
+#75000
+b10100 m
+b10100 6"
+10
+b0 #
+b0 )
+b0 =
+b0 x
+b0 )"
+b0 ,
+b0 1
+b0 h
+b0 i
+b0 9"
+b10 3
+b10 b
+b10 f
+19
+1a
+1'
+12
+0-
+06
+0<
+b0 p
+b0 {
+b10000 r
+b0 :
+b0 @
+b0 v
+b0 j
+b0 8"
+b0 ;
+b0 A
+b0 w
+b1101111 5
+b1101111 ?
+b1101111 u
+b0 s
+b0 o
+b0 4"
+b1101111 +"
+b10100 q
+b10000 t
+b10000 $
+b1101111 !
+b1101111 d
+b1101111 *"
+b1101111 /
+b10000 (
+b10000 4
+b10000 e
+b10000 y
+1"
+#80000
+0"
+#85000
+1"
+#90000
+0"
+#95000
+1"
+#100000
+0"
+#105000
+1"
+#110000
+0"
+#115000
+1"
+#120000
+0"
+#125000
+1"
+#130000
+0"
+#135000
+1"
+#140000
+0"
+#145000
+1"
+#150000
+0"
+#155000
+1"
+#160000
+0"
+#165000
+1"
+#170000
+0"
+#175000
+1"
+#180000
+0"
+#185000
+1"
+#190000
+0"
+#195000
+1"
+#200000
+0"
+#205000
+1"
+#210000
+0"
+#215000
+1"
+#220000
+0"
+#225000
+1"
+#230000
+0"
+#235000
+1"
+#240000
+0"
+#245000
+1"
+#250000
+0"
+#255000
+1"
+#260000
+0"
+#265000
+1"
+#270000
+0"
+#275000
+1"
+#280000
+0"
+#285000
+1"
+#290000
+0"
+#295000
+1"
+#300000
+0"
+#305000
+1"
+#310000
+0"
+#315000
+1"
+#320000
+0"
+#325000
+1"
+#330000
+0"
+#335000
+1"
+#340000
+0"
+#345000
+1"
+#350000
+0"
+#355000
+1"
+#360000
+0"
+#365000
+1"
+#370000
+0"
+#375000
+1"
+#380000
+0"
+#385000
+1"
+#390000
+0"
+#395000
+1"
+#400000
+0"
+#405000
+1"
+#410000
+0"
+#415000
+1"
+#420000
+0"
+#425000
+1"
+#430000
+0"
+#435000
+1"
+#440000
+0"
+#445000
+1"
+#450000
+0"
+#455000
+1"
+#460000
+0"
+#465000
+1"
+#470000
+0"
+#475000
+1"
+#480000
+0"
+#485000
+1"
+#490000
+0"
+#495000
+1"
+#500000
+0"
+#505000
+1"
+#510000
+0"
+#515000
+1"
+#520000
+0"
+#525000
+1"
+#530000
+0"
+#535000
+1"
+#540000
+0"
+#545000
+1"

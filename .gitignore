@@ -1,0 +1,8 @@
+﻿runs/
+.vscode/
+*.odb
+*.def
+*.sdf
+*.dot
+*.log
+*.tmp
